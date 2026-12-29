@@ -1,6 +1,29 @@
 # Point Process Playground
 
-Explore how events trigger one another over time, across networks and in space. Point Process Playground v1.0 runs seeded experiments in the browser using React, TypeScript, Web Workers, Canvas and KaTeX.
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Launch_Playground-4f46e5?style=for-the-badge)](https://sorapipi.github.io/point-process-playground/)
+[![Deploy to GitHub Pages](https://github.com/sorapipi/point-process-playground/actions/workflows/deploy.yml/badge.svg)](https://github.com/sorapipi/point-process-playground/actions/workflows/deploy.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-slate.svg)](LICENSE)
+
+Explore how events trigger one another over time, across networks, and in space. **Point Process Playground** is a 100% client-side, zero-backend interactive sandbox for temporal and spatiotemporal point processes — running seeded simulations, exact Ogata thinning, multi-basis EM inference, and goodness-of-fit diagnostics directly in your browser using React, TypeScript, Web Workers, Canvas, and KaTeX.
+
+**[Try it live → https://sorapipi.github.io/point-process-playground/](https://sorapipi.github.io/point-process-playground/)**
+
+![Hidden Confounder and Spurious Granger Edges in Point Process Playground](docs/screenshots/lab3-confounder.png)
+
+<table>
+  <tr>
+    <td width="50%">
+      <img src="docs/screenshots/lab1-univariate.png" alt="Lab 1: Univariate Hawkes, Branching Genealogy, and Time-Rescaling Diagnostics" />
+      <br />
+      <sub><strong>Lab 1 · Univariate Hawkes &amp; Branching Tree</strong> — live conditional intensity, family genealogy arcs, click-to-shock, and Time-Rescaling Q–Q / KS test.</sub>
+    </td>
+    <td width="50%">
+      <img src="docs/screenshots/lab4-spatiotemporal.png" alt="Lab 4: 2D Spatiotemporal ETAS Aftershock Cascades" />
+      <br />
+      <sub><strong>Lab 4 · 2D Spatiotemporal ETAS</strong> — interactive fault-line aftershock heatmap, spatial genealogy arrows, epicenter drops, and marginal intensity playback.</sub>
+    </td>
+  </tr>
+</table>
 
 | Experiment | Try this |
 | --- | --- |
@@ -62,11 +85,11 @@ The edge table reports all row-wise likelihood-ratio tests, including self-links
 
 The ETAS sandbox uses an exponential time kernel and isotropic Gaussian spatial offsets. Compare **Aftershock Clustering**, **Epidemic Wave Diffusion**, **Urban Hotspot Cascade** and the **Spatial Poisson Null**. Play from the initial snapshot at t = 24, reset to zero or drag across the rate strip. Click empty space to add a shock, click a marker to pin its family or Shift-click to place a shock on a marker. Clear shocks to recover the seeded background.
 
-$$
+```math
 \lambda(t,x,y)=\mu_0 f(x,y)+
 \sum_{t_i<t} n\beta e^{-\beta(t-t_i)}
-\frac{\exp\left(-\frac{(x-x_i)^2+(y-y_i)^2}{2\sigma^2}\right)}{2\pi\sigma^2}.
-$$
+\frac{\exp\!\left(-\frac{(x-x_i)^2+(y-y_i)^2}{2\sigma^2}\right)}{2\pi\sigma^2}.
+```
 
 The background density integrates to one on the unit square. Immigrants are uniform, concentrated around three Gaussian centers or drawn along a diagonal fault with perpendicular standard deviation 0.05. The map uses the lower-left corner as (0, 0). Color encodes intensity on a square-root scale. Ring size indicates event age.
 
@@ -97,7 +120,7 @@ The fit runs locally. File contents and pasted text stay out of the URL, downloa
 1. In the GitHub repository, open **Settings → Pages** and select **GitHub Actions** as the publishing source. See [GitHub’s custom Pages workflow guide](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
 2. Push to `main` or run **Deploy playground to GitHub Pages** manually from the Actions tab.
 3. [The workflow](.github/workflows/deploy.yml) runs `npm ci`, `npm test`, `npm run typecheck` and `npm run build`. Only a successful build uploads `dist/`. The deployment job publishes the artifact to the `github-pages` environment.
-4. Open the URL from the deployment job, typically `https://<owner>.github.io/point-process-playground/`. Relative asset URLs support project subpaths and custom domains.
+4. Open the URL from the deployment job: [https://sorapipi.github.io/point-process-playground/](https://sorapipi.github.io/point-process-playground/). Relative asset URLs support project subpaths and custom domains.
 
 ## Design
 
