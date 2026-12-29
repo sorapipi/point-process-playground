@@ -87,7 +87,7 @@ The ETAS sandbox uses an exponential time kernel and isotropic Gaussian spatial 
 
 ```math
 \lambda(t,x,y)=\mu_0 f(x,y)+
-\sum_{t_i<t} n\beta e^{-\beta(t-t_i)}
+\sum_{t_i \lt t} n\beta e^{-\beta(t-t_i)}
 \frac{\exp\!\left(-\frac{(x-x_i)^2+(y-y_i)^2}{2\sigma^2}\right)}{2\pi\sigma^2}.
 ```
 
