@@ -33,6 +33,8 @@ Explore how events trigger one another over time, across networks, and in space.
 | 4 · 2D Spatiotemporal | Drop an epicenter on a fault, scrub through aftershocks and trace a spatial family. |
 | Fit CSV | Compare homogeneous Poisson and five-basis Hawkes fits on local timestamps, with Q–Q and KS diagnostics. |
 
+> Looking for a production Python library instead of a browser sandbox? See **[streamhawkes](https://github.com/sorapipi/streamhawkes)** for `O(1)` streaming multivariate Hawkes burst detection and **[spatio-ab](https://github.com/sorapipi/spatio-ab)** for switchback and spatio-temporal A/B experimentation.
+
 ## Local development
 
 Use Node.js 24 and npm to match CI. Local development also works with Node.js 26.
@@ -141,6 +143,11 @@ The process starts with empty history at zero. The stationary mean is a long-win
 Thinning omits negative terms in the upper bound. Each Erlang pulse is bounded by its maximum over all remaining ages. Deterministic arrivals interrupt the proposal interval. A limit of 2,000 events includes forced arrivals. The capped branching sample may omit earlier events from unexplored families, so it is incomplete and diagnostics are suppressed.
 
 The compensator includes forced arrivals in history but evaluates waiting times only at stochastic events, starting at zero. The homogeneous comparison uses the stochastic count divided by T. The band uses the requested asymptotic 1.36/√N cutoff. Its interpretation is approximate for small N and for the fitted baseline. A pass means that the test did not reject uniformity.
+
+## Related projects
+
+- **[streamhawkes](https://github.com/sorapipi/streamhawkes)** — Production Python `O(1)` streaming multivariate Hawkes burst detection and cascade attribution engine (`pip install streamhawkes`).
+- **[spatio-ab](https://github.com/sorapipi/spatio-ab)** — Python design, simulation, and audit toolkit for switchback, cluster, and spatio-temporal A/B experiments (`pip install spatio-ab`).
 
 ## License
 
