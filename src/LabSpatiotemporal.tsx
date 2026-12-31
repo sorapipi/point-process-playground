@@ -17,7 +17,11 @@ function useCanvas(paint: (element: HTMLCanvasElement) => void) {
   useLayoutEffect(() => {
     const observer = new ResizeObserver(redraw)
     observer.observe(canvas.current!)
-    return () => observer.disconnect()
+    window.addEventListener('resize', redraw)
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('resize', redraw)
+    }
   }, [])
   useLayoutEffect(() => { redraw() }, [paint])
   return canvas
@@ -42,6 +46,7 @@ interface MapProps {
 
 function SpatialMap({ c, result, time, arrows, toggle, drop, clear }: MapProps) {
   const render = useMemo(mapRenderer, [])
+  const touch = useRef(false)
   const [hover, setHover] = useState<SpatialEvent>()
   const [pin, setPin] = useState<SpatialEvent>()
   const visible = result.events.filter(e => e.time <= time)
@@ -53,10 +58,10 @@ function SpatialMap({ c, result, time, arrows, toggle, drop, clear }: MapProps) 
     \exp\!\left[-\frac{(x-x_i)^2+(y-y_i)^2}{2\cdot ${sigma}^2}\right]`
   const map = useCanvas(element => render(element,c,result.events,time,arrows,focus))
 
-  function hit(e: MouseEvent<HTMLCanvasElement>) {
+  function hit(e: MouseEvent<HTMLCanvasElement>, tapped = false) {
     const box = e.currentTarget.getBoundingClientRect()
     const x = (e.clientX - box.left) / box.width, y = 1 - (e.clientY - box.top) / box.height
-    let nearest: SpatialEvent | undefined, distance = 7 / box.width
+    let nearest: SpatialEvent | undefined, distance = (tapped ? 18 : 7) / box.width
     for (const event of visible) {
       const d = Math.hypot(event.x - x, event.y - y)
       if (d <= distance) { nearest = event; distance = d }
@@ -76,15 +81,17 @@ function SpatialMap({ c, result, time, arrows, toggle, drop, clear }: MapProps) 
     <div className="map-body">
       <canvas ref={map} className="spatial-map" tabIndex={0}
         aria-label="Spatial intensity on the unit square. Click a marker to pin its family or empty space to add a shock."
-        onMouseMove={e => {
+        onPointerDown={e => { touch.current = e.pointerType === 'touch' }}
+        onPointerMove={e => {
+          if (e.pointerType === 'touch') return
           const { nearest } = hit(e)
           setHover(nearest)
           e.currentTarget.style.cursor = nearest && !e.shiftKey ? 'pointer' : 'crosshair'
         }}
-        onMouseLeave={() => setHover(undefined)}
+        onPointerLeave={() => setHover(undefined)}
         onKeyDown={e => { if (e.key === 'Escape') { setPin(undefined); setHover(undefined) } }}
         onClick={e => {
-          const { x, y, nearest } = hit(e)
+          const { x, y, nearest } = hit(e, touch.current)
           setHover(undefined)
           if (nearest && !e.shiftKey) setPin(nearest === pin ? undefined : nearest)
           else { setPin(undefined); drop({ time, x, y }) }

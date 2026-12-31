@@ -16,6 +16,7 @@ interface Props {
 
 export function Timeline({ result, inject, clear, arcs, setArcs }: Props) {
   const canvas = useRef<HTMLCanvasElement>(null)
+  const touch = useRef(false)
   const [hover, setHover] = useState<Point>()
   const [pinned, setPinned] = useState<Point>()
   const { events, config, hasTree, truncated } = result
@@ -40,12 +41,12 @@ export function Timeline({ result, inject, clear, arcs, setArcs }: Props) {
     }
   }, [result, tree, selected])
 
-  function hit(e: MouseEvent<HTMLCanvasElement>) {
+  function hit(e: MouseEvent<HTMLCanvasElement>, tapped = false) {
     const box = e.currentTarget.getBoundingClientRect()
     const px = e.clientX - box.left, py = e.clientY - box.top
     const { time, rug, x, zero } = geometry(box.width, box.height, config.T, tree)
-    let event: Point | undefined, distance = 7
-    if (py >= rug - 21 && py <= rug + 10) {
+    let event: Point | undefined, distance = tapped ? 18 : 7
+    if (py >= rug - 21 && py <= rug + (tapped ? 18 : 10)) {
       for (const candidate of events) {
         const d = Math.abs(px - x(candidate.time))
         if (d < distance) { event = candidate; distance = d }
@@ -78,12 +79,14 @@ export function Timeline({ result, inject, clear, arcs, setArcs }: Props) {
     {truncated && <p className="notice" role="alert">2,000-event limit reached. This sample is incomplete. Reduce the horizon or excitation.</p>}
     <canvas ref={canvas} className={tree ? 'plot' : 'plot compact'} tabIndex={0}
       aria-label="Conditional intensity and event rug. Use arrow keys to inspect events or Escape to clear."
-      onMouseMove={e => {
+      onPointerDown={e => { touch.current = e.pointerType === 'touch' }}
+      onPointerMove={e => {
+        if (e.pointerType === 'touch') return
         const h = hit(e)
         setHover(h.event)
         e.currentTarget.style.cursor = h.event ? 'pointer' : h.time !== undefined ? 'crosshair' : 'default'
       }}
-      onMouseLeave={() => setHover(undefined)}
+      onPointerLeave={() => setHover(undefined)}
       onKeyDown={e => {
         if (e.key === 'Escape') { setHover(undefined); setPinned(undefined) }
         if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
@@ -94,7 +97,7 @@ export function Timeline({ result, inject, clear, arcs, setArcs }: Props) {
         }
       }}
       onClick={e => {
-        const h = hit(e)
+        const h = hit(e, touch.current)
         setPinned(h.event === pinned ? undefined : h.event)
         setHover(undefined)
         if (h.time !== undefined && !h.event) inject(h.time)

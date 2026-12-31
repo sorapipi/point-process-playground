@@ -79,7 +79,7 @@ function paint(canvas: HTMLCanvasElement, tracks: Series, T: number, cursor?: nu
       ctx.beginPath()
       ctx.arc(px, py, 4, 0, Math.PI * 2)
       ctx.fill()
-      const bx = px > right - 95 ? px - 85 : px + 7
+      const bx = Math.max(left, Math.min(right - 78, px > right - 95 ? px - 85 : px + 7))
       ctx.fillStyle = '#21263fee'
       ctx.beginPath()
       ctx.roundRect(bx, top, 78, 23, 5)
@@ -109,6 +109,8 @@ export function Tracks({ tracks, T, tex, truncated }: {
       frame = requestAnimationFrame(() => paint(element, tracks, T, cursor))
     }
     function move(e: PointerEvent) {
+      // Lifting a finger fires pointerleave even when the tap stayed on the plot.
+      if (e.type === 'pointerleave' && e.pointerType === 'touch') return
       const box = element.getBoundingClientRect()
       const t = T * (e.clientX - box.left - left) / (box.width - left - margin)
       cursor = e.type === 'pointerleave' || t < 0 || t > T ? undefined : t
@@ -117,12 +119,14 @@ export function Tracks({ tracks, T, tex, truncated }: {
     const observer = new ResizeObserver(redraw)
     observer.observe(element)
     window.addEventListener('resize', redraw)
+    element.addEventListener('pointerdown', move)
     element.addEventListener('pointermove', move)
     element.addEventListener('pointerleave', move)
     return () => {
       observer.disconnect()
       cancelAnimationFrame(frame)
       window.removeEventListener('resize', redraw)
+      element.removeEventListener('pointerdown', move)
       element.removeEventListener('pointermove', move)
       element.removeEventListener('pointerleave', move)
     }

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" font-family="Segoe UI, Arial, sans-serif">
+  <title>Point Process Playground</title>
+  <desc>Hawkes intensity rises at each event and decays toward the baseline. Arcs connect parent events to their offspring.</desc>
+  <defs>
+    <linearGradient id="area" gradientUnits="userSpaceOnUse" x2="0" y1="141" y2="289">
+      <stop stop-color="#5146e5" stop-opacity=".36"/>
+      <stop offset="1" stop-color="#5146e5" stop-opacity=".04"/>
+    </linearGradient>
+    <path id="trace" d="M675 289H691V228 C700 242 708 252 717 259V198 C725 218 734 232 742 243V182
+      C747 197 753 209 758 219V158 C776 223 795 245 813 259V198 C835 253 858 265 880 274V213
+      C886 225 891 234 897 241V180 C902 195 907 207 912 216V155 C917 175 923 190 928 202V141
+      C937 179 947 202 956 220V159 C981 246 1005 260 1030 271V210 C1039 229 1048 242 1057 251V190
+      C1072 230 1087 248 1105 260V289"/>
+    <clipPath id="plot"><rect x="659" y="125" width="443" height="170"/></clipPath>
+  </defs>
+  <rect width="1200" height="630" fill="#f8f9fd"/>
+  <rect x="64" y="59" width="64" height="64" rx="14" fill="#eceeff"/>
+  <g transform="translate(73 68) scale(1.28)" fill="none" stroke="#5447e8" stroke-width="2.4">
+    <path d="M5 26Q5 9 17 9T31 23M5 26Q15 13 21 27"/>
+    <g fill="#5548ec" stroke="white" stroke-width="1.5">
+      <circle cx="5" cy="26" r="5"/><circle cx="17" cy="9" r="5"/>
+      <circle cx="31" cy="23" r="4.6"/><circle cx="21" cy="27" r="4.4" fill="#16ac9c"/>
+    </g>
+  </g>
+  <text x="146" y="98" font-size="19" font-weight="700" letter-spacing="1" fill="#5348e5">TEMPORAL &amp; SPATIOTEMPORAL</text>
+  <g font-size="80" font-weight="700" letter-spacing="-2.5" fill="#151b32">
+    <text x="59" y="235">Point Process</text>
+    <text x="59" y="321">Playground</text>
+  </g>
+  <g font-size="27" fill="#54617c">
+    <text x="65" y="395">See how one event triggers the next.</text>
+    <text x="65" y="435">Trace cascades across time and space.</text>
+  </g>
+
+  <rect x="626" y="62" width="510" height="414" rx="24" fill="white" stroke="#dfe4f0" stroke-width="2"/>
+  <text x="658" y="110" font-size="20" font-weight="700" fill="#27324c">Hawkes intensity <tspan fill="#5146e5">λ(t)</tspan></text>
+  <path d="M969 104H997" stroke="#8590a7" stroke-dasharray="6 4" stroke-width="2.5"/>
+  <text x="1006" y="110" font-size="17" font-weight="600" fill="#54617c">Baseline μ</text>
+  <path stroke="#e7ebf5" stroke-width="1.5" d="M659 145H1102M659 193H1102M659 241H1102M717 134V322M813 134V322M909 134V322M1005 134V322"/>
+  <use href="#trace" fill="url(#area)" clip-path="url(#plot)"/>
+  <path stroke="#8590a7" stroke-width="2.5" stroke-dasharray="7 6" d="M659 289H1102"/>
+  <path stroke="#e99611" stroke-width="2.5" stroke-dasharray="5 5" d="M880 134V322"/>
+  <use href="#trace" fill="none" stroke="#5146e5" stroke-width="4" stroke-linejoin="round" clip-path="url(#plot)"/>
+  <path d="M659 328H1102" stroke="#cfd5e7" stroke-width="2"/>
+  <path fill="none" stroke="#8379ed" stroke-width="3" d="M691 328C691 363 717 363 717 328
+    M691 328C691 400 742 400 742 328M742 328C742 354 758 354 758 328M742 328C742 412 813 412 813 328
+    M880 328C880 357 897 357 897 328M897 328C897 355 912 355 912 328M880 328C880 392 928 392 928 328
+    M880 328C880 425 956 425 956 328M1030 328C1030 373 1057 373 1057 328"/>
+  <g stroke="white" stroke-width="2" fill="#099e96">
+    <circle cx="691" cy="328" r="8" fill="#5146e5"/>
+    <circle cx="717" cy="328" r="7"/><circle cx="742" cy="328" r="7"/>
+    <circle cx="758" cy="328" r="7"/><circle cx="813" cy="328" r="7"/>
+    <circle cx="880" cy="328" r="8" fill="#e99611"/>
+    <circle cx="897" cy="328" r="7"/><circle cx="912" cy="328" r="7"/>
+    <circle cx="928" cy="328" r="7"/><circle cx="956" cy="328" r="7"/>
+    <circle cx="1030" cy="328" r="8" fill="#5146e5"/><circle cx="1057" cy="328" r="7"/>
+  </g>
+  <g font-size="17" font-weight="600" fill="#43506b">
+    <circle cx="667" cy="436" r="6" fill="#5146e5"/><text x="682" y="442">Immigrant</text>
+    <circle cx="826" cy="436" r="6" fill="#099e96"/><text x="841" y="442">Offspring</text>
+    <circle cx="970" cy="436" r="6" fill="#e99611"/><text x="985" y="442">Manual shock</text>
+  </g>
+
+  <path d="M64 521H1136" stroke="#dce1ef" stroke-width="2"/>
+  <g font-size="20" font-weight="700" fill="#5348e5">
+    <text x="65" y="583">01</text><text x="326" y="583">02</text>
+    <text x="580" y="583">03</text><text x="877" y="583">04</text>
+  </g>
+  <g font-size="22" font-weight="700" fill="#27324c">
+    <text x="103" y="583">Univariate &amp; Tree</text><text x="365" y="583">Multivariate E–I</text>
+    <text x="619" y="583">Hidden Confounder</text><text x="916" y="583">2D Spatiotemporal</text>
+  </g>
+</svg>

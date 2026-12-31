@@ -42,7 +42,7 @@ function Verdict({ c, result: { observed, full } }: Props) {
 function LrtTable({ fit, spurious }: { fit: Fit; spurious: boolean[][] }) {
   return <details className="card ks">
     <summary>All estimated edges <span className="drawer-sub">Row-wise LRT</span></summary>
-    <div className="ks-table">
+    <div className="ks-table lrt">
       <div className="test-row test-head"><span>Edge</span><span>Weight</span><span>LRT</span><span>p-value</span></div>
       {fit.edges.map((row, i) => row.map(({ weight, lrt, pValue }, j) =>
         <div className="test-row" key={i + '-' + j}>
@@ -79,7 +79,11 @@ function Comparison({ c, result }: Props) {
       </section>
       <section className="card graph">
         <h2>Estimated Granger–Hawkes graph
-          <button className="hint" title={tip} aria-label={tip}><CircleHelp size={15}/><span>{tip}</span></button>
+          <button className="hint" title={tip} aria-label={tip}
+            onFocus={e => e.currentTarget.querySelector('span')?.scrollIntoView({ block: 'nearest' })}
+            onClick={e => e.currentTarget.focus()}>
+            <CircleHelp size={15}/><span>{tip}</span>
+          </button>
         </h2>
         <Network A={A} spurious={spurious} description="Estimated X to Y and significant fitted edges"/>
         <div className="graph-info">{spurious[1][0] && <span className="badge red"><TriangleAlert size={12}/>Spurious</span>}
