@@ -33,7 +33,7 @@ Explore how events trigger one another over time, across networks, and in space.
 | 4 · 2D Spatiotemporal | Drop an epicenter on a fault, scrub through aftershocks and trace a spatial family. |
 | Fit CSV | Compare homogeneous Poisson and five-basis Hawkes fits on local timestamps, with Q–Q and KS diagnostics. |
 
-> Looking for a production Python library instead of a browser sandbox? See **[streamhawkes](https://github.com/sorapipi/streamhawkes)** for `O(1)` streaming multivariate Hawkes burst detection and **[spatio-ab](https://github.com/sorapipi/spatio-ab)** for switchback and spatio-temporal A/B experimentation.
+> Looking for a sister sandbox or production Python engines? Explore Level-3 order-book cascades and market making in **[Microstructure Playground](https://sorapipi.github.io/microstructure-playground/)** ([source](https://github.com/sorapipi/microstructure-playground)), or see **[streamhawkes](https://github.com/sorapipi/streamhawkes)** (`O(1)` streaming Hawkes burst detection) and **[spatio-ab](https://github.com/sorapipi/spatio-ab)** (switchback and spatio-temporal A/B experimentation).
 
 ## Local development
 
@@ -146,6 +146,7 @@ The compensator includes forced arrivals in history but evaluates waiting times 
 
 ## Related projects
 
+- **[Microstructure Playground](https://sorapipi.github.io/microstructure-playground/)** ([source](https://github.com/sorapipi/microstructure-playground)) — Sister zero-backend interactive sandbox coupling a FIFO Level-3 limit order book and 6D Hawkes order flow to Avellaneda–Stoikov market making, Almgren–Chriss execution, and local CSV stylized-facts diagnostics.
 - **[streamhawkes](https://github.com/sorapipi/streamhawkes)** — Production Python `O(1)` streaming multivariate Hawkes burst detection and cascade attribution engine (`pip install streamhawkes`).
 - **[spatio-ab](https://github.com/sorapipi/spatio-ab)** — Python design, simulation, and audit toolkit for switchback, cluster, and spatio-temporal A/B experiments (`pip install spatio-ab`).
 
